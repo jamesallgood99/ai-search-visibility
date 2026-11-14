@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Search Visibility</title>
+<meta name="description" content="How AI answer engines describe your brand vs. competitors: visibility, citations, accuracy and the questions you're losing. Synthetic Acme Corp demo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M4 6h24v15H14l-6 5v-5H4z%22 fill=%22%230b7285%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<!-- Project ribbon: cross-links James Allgood's open-source GTM tools. -->
+<style>
+  .ja-ribbon { box-sizing: border-box; height: 36px; display: flex; align-items: center; gap: 18px; padding: 0 24px; background: #15181e; color: #f3f4f6; font: 13px/1 "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; overflow-x: auto; white-space: nowrap; }
+  .ja-ribbon .ja-who { font-weight: 600; color: #f3f4f6; opacity: 1; margin-right: 6px; }
+  .ja-ribbon nav { display: flex; gap: 16px; }
+  .ja-ribbon a { color: #f3f4f6; opacity: 0.75; text-decoration: none; }
+  .ja-ribbon a:hover, .ja-ribbon a:focus-visible { opacity: 1; text-decoration: underline; }
+  .ja-ribbon a[aria-current="page"] { opacity: 1; font-weight: 600; padding-bottom: 3px; border-bottom: 2px solid #7f98ff; }
+  .ja-ribbon .ja-gh { margin-left: auto; }
+  .ja-ribbon .ja-tour { font: inherit; color: #fff; background: #0b7285; border: 0; border-radius: 3px; padding: 5px 10px; font-weight: 600; cursor: pointer; }
+  .ja-ribbon .ja-tour:hover, .ja-ribbon .ja-tour:focus-visible { background: #13899e; }
+  @media print { .ja-ribbon { display: none; } }
+</style>
+<div class="ja-ribbon" role="navigation" aria-label="James Allgood's projects">
+  <a class="ja-who" href="https://jamesallgood.com/ai-skills.html">James Allgood</a>
+  <nav>
+    <a href="https://jamesallgood99.github.io/gtm-simulator/">GTM Simulator</a>
+    <a href="https://jamesallgood99.github.io/competitive-intel-tracker/">Competitive Intel Tracker</a>
+    <a href="https://jamesallgood99.github.io/acme-prospecting-agents/">Prospecting Agents</a>
+    <a href="https://jamesallgood99.github.io/full-funnel-attribution/">Full-Funnel Attribution</a>
+    <a href="https://jamesallgood99.github.io/win-loss-engine/">Win/Loss Engine</a>
+    <a href="https://jamesallgood99.github.io/ai-search-visibility/" aria-current="page">AI Search Visibility</a>
+  </nav>
+  <a class="ja-gh" href="https://github.com/jamesallgood99/ai-search-visibility">View source on GitHub</a>
+  <button class="ja-tour" type="button" data-tour-open>Take the tour</button>
+</div>
+<header class="masthead">
+  <div class="brand">
+    <svg class="brand-bubble" viewBox="0 0 34 30" aria-hidden="true"><circle cx="14" cy="13" r="10" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M21 20l9 8" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/><path d="M9 14l3 3 6-7" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h1>AI Search Visibility</h1>
+      <p class="sub"><strong>Acme Flow</strong> · Demo on simulated answers · weekly, May – Oct 2026</p>
+    </div>
+  </div>
+  <form class="controls" id="controls" aria-label="Filters">
+    <label class="ctl"><span>Engine</span><select id="ctl-engine"></select></label>
+    <label class="ctl"><span>Window</span><select id="ctl-window"><option value="4">Last 4 weeks</option><option value="13">Last 13 weeks</option><option value="26">All 26 weeks</option></select></label>
+    <label class="ctl"><span>Questions</span><select id="ctl-branded"><option value="unbranded">Unbranded only</option><option value="all">All, incl. brand questions</option></select></label>
+  </form>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="Views">
+  <a href="#overview" data-tab="overview">Overview</a>
+  <a href="#engines" data-tab="engines">Engines</a>
+  <a href="#prompts" data-tab="prompts">Questions</a>
+  <a href="#competitors" data-tab="competitors">Share of voice</a>
+  <a href="#citations" data-tab="citations">Citations</a>
+  <a href="#accuracy" data-tab="accuracy">Accuracy</a>
+  <a href="#launches" data-tab="launches">Content launches</a>
+  <a href="#answers" data-tab="answers">Answers</a>
+  <a href="#actions" data-tab="actions" class="tab-opt">Actions</a>
+  <a href="#method" data-tab="method">Method</a>
+</nav>
+
+<main id="view" tabindex="-1">
+  <div class="loading">Loading 12,480 simulated AI answers…</div>
+</main>
+
+<footer class="foot">
+  <p>Acme Corp, its competitors and every cited site are fictional, and every answer here is simulated by <code>generator/generate.py</code>, not collected from the engines named. In production, the collector in <code>scripts/</code> asks each engine the same questions every week. <a href="https://github.com/jamesallgood99/ai-search-visibility">Source on GitHub</a></p>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script>window.PptxGenJS || document.write('<script src="vendor/pptxgen.bundle.js"><\/script>');</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

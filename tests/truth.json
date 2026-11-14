@@ -1,0 +1,35 @@
+{
+ "events": [
+  {
+   "id": "trust",
+   "week": 8,
+   "short": "trust center launch",
+   "label": "Trust center + SOC 2 report published",
+   "url": "acmeflow.example/trust"
+  },
+  {
+   "id": "erp",
+   "week": 12,
+   "short": "ERP connector docs",
+   "label": "ERP integration guide + connector docs",
+   "url": "acmeflow.example/docs/erp-connector"
+  },
+  {
+   "id": "compare",
+   "week": 18,
+   "short": "Flowgrid comparison page",
+   "label": "Acme vs. Flowgrid comparison page",
+   "url": "acmeflow.example/compare/flowgrid"
+  }
+ ],
+ "lag": {
+  "chatgpt": 4,
+  "perplexity": 1,
+  "claude": 6,
+  "gemini": 2
+ },
+ "unfixed_claim": "per_seat_only",
+ "review_site_lifts_acme": true,
+ "media_gap": "opsweekly",
+ "leader_ai": "relaywork"
+}
